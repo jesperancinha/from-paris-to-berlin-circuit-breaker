@@ -54,8 +54,7 @@ This means that although we can hope that [Kystrix](https://github.com/johanhale
 ## Java Setup
 
 ```shell
-sdk install java 17-open
-sdk use java 17-open
+. ./sdk.sh
 ```
 
 ## How to run locally
