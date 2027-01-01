@@ -1,11 +1,13 @@
 describe('Swagger Tests Web Sockets', () => {
     const baseUrl = Cypress.config('baseUrl')
-    const host = Cypress.env('host') ? Cypress.env('host') : 'localhost';
-    const port = Cypress.env('port') ? Cypress.env('port') : '8081';
-    const path = Cypress.env('port') ? '/api/fptb/broker/ws/swagger-ui/index.html' : '/api/fptb/swagger-ui/index.html';
+    const exposedHost = Cypress.expose('host');
+    const exposedPort = Cypress.expose('port');
+    const host = exposedHost ? exposedHost : 'localhost';
+    const port = exposedPort ? exposedPort : '8081';
+    const path = exposedPort ? '/api/fptb/broker/ws/swagger-ui/index.html' : '/api/fptb/swagger-ui/index.html';
 
     it('shows swagger', () => {
-        let baseHost = Cypress.env('host') ? `http://${host}:${port}` : baseUrl;
+        let baseHost = exposedHost ? `http://${host}:${port}` : baseUrl;
         cy.visit(`${baseHost}${path}`);
         cy.contains('OpenAPI definition', {timeout: 10000}).should('not.be.null');
         cy.wait(1000);
