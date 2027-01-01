@@ -1,6 +1,10 @@
 name: E2E from-paris-to-berlin-circuit-breaker
 
-on: push
+on:
+  push:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   e2e-electron:

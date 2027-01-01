@@ -2,7 +2,8 @@ name: Build from-paris-to-berlin-circuit-breaker
 
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
+  workflow_dispatch:
 
 jobs:
   build:
