@@ -2,8 +2,9 @@ name: E2E from-paris-to-berlin-circuit-breaker
 
 on:
   push:
-  pull_request:
     branches: [ main ]
+  pull_request:
+    branches: [ '**' ]
   workflow_dispatch:
 
 jobs:
