@@ -2,6 +2,8 @@ name: Build from-paris-to-berlin-circuit-breaker
 
 on:
   push:
+    branches: [ main ]
+  pull_request:
     branches: [ '**' ]
   workflow_dispatch:
 
@@ -36,6 +38,8 @@ jobs:
       run: cd from-paris-to-berlin-web && yarn && npm run build
 
     - name: Coverage Reports
+      if: github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
+      continue-on-error: true
       run: mvn omni-coveragereporter:report
       env:
          COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
